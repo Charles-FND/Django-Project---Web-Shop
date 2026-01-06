@@ -1,0 +1,48 @@
+{% extends 'shop/layout/main.html' %}
+
+{% block title %}
+<title>Web Shop </title>
+{% endblock title %}
+
+{% block content %}
+
+<section class="bg-light ">
+    <div class="row mx-2">
+        
+        <div class="col-12">
+            <a class="btn btn-primary mt-3" href="{% url 'collection' %}">Back to Category</a>
+            <div class="text-center">
+                <h4 style="background-color: black; color: white; font-size: 60px; border-radius: 10px;" class="mt-4 py-2">{{ category_name }}</h4>
+                <hr style="border-color:#b8bfc2;">
+            </div>
+            <div class="row d-flex justify-content-center align-items-center">
+            {% for item in products %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="card my-2">
+                        <div class="img-wrapper">
+                            <img src="{{ item.product_image.url }}" class="card-img-top product-image" alt="{{ item.name }}">
+                        </div>
+                        <a style="text-decoration: none; color: inherit;" href="{% url 'product_detail' item.category.name item.name %}">
+                            <div class="card-body">
+                                <h5 class="card-title text-center">{{ item.name }}</h5>
+                                <p class="card-text text-center">
+                                    <span class="text-danger"><s>Rs. {{ item.original_price|floatformat:0 }}</s></span>
+                                    <span class="fw-bold">Rs. {{ item.selling_price|floatformat:0 }}</span>
+                                </p>
+                                <div class="text-center">
+                                    <button class="btn btn-primary">View Details</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+    
+</section>
+
+{% endblock content %}

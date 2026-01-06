@@ -1,0 +1,39 @@
+{% extends 'shop/layout/main.html' %}
+{% block title %}
+<title>Web Shop - Collections</title>
+{% endblock title %}
+{% block content %}
+<section class="py-5 text-center container">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto">
+        <h1 class="fw-light">Our Collections</h1>
+        <p class="lead text-muted">Browse through our wide range of product categories.</p>
+      </div>
+    </div>
+</section>
+
+<div class="album py-5 bg-light">
+    <div class="container">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+            {% for item in category %}
+            <div class="col">
+                <div class="card text-center shadow-sm">
+                    <a href="{% url 'collections' item.name %}">
+                        <img style="width: 300px; height: 300px"  src="{{item.image.url}}" class="card-img-top my-2" alt="{{item.name}}" height="225">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">{{item.name}}</h5>
+                        <p class="card-text">{{item.description|truncatewords:15}}</p>
+                        <div class=" d-flex justify-content-center align-items-center">
+                            <div class="btn-group  ">
+                                <a href="{% url 'collections' item.name %}" class="btn btn-sm btn-outline-secondary">View Products</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

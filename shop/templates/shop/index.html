@@ -1,0 +1,37 @@
+{% extends 'shop/layout/main.html' %}
+
+{% block title %}
+<title>Web Shop</title>
+{% endblock title %}
+
+{% block content %}
+<!-- CMT: Sliter Component -->
+{% include 'shop/include/slider.html' %}
+
+<div class="row mx-2 mb-3">
+    <h1 style=" background-color: black; color: white; border-radius: 10px; padding: 10px 0 10px 0;"  class="text-center mt-2" >Most Selling Products</h1>
+<div class="row">
+    {% for item in products %}
+    <div class="col-md-4 col-lg-3">
+        <div class="card my-2">
+            <a href="{% url 'product_detail' item.category.name item.name %}">
+                <img src="{{ item.product_image.url }}" class="card-img-top product-image" alt="{{ item.name }}">
+            </a>
+            <div class="card-body">
+                <a style="text-decoration: none; color: inherit;" href="{% url 'product_detail' item.category.name item.name %}">
+                    <h5 class="card-title text-center">{{ item.name }}</h5>
+                </a>
+                <p class="card-text text-center">
+                    <span class="text-danger"><s>Rs. {{ item.original_price|floatformat:0 }}</s></span>
+                    <span class="fw-bold">Rs. {{ item.selling_price|floatformat:0 }}</span>
+                </p>
+                <div class="text-center">
+                    <a href="{% url 'product_detail' item.category.name item.name %}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock content %}
